@@ -11,7 +11,7 @@ export default async function Home({
   const fld_id = (searchParams.fld_id && (searchParams.fld_id as string)) || undefined
 
   return (
-    <div className="md:my-2">
+    <div className="w-full">
       <CardList page={page} per_page={per_page} fld_id={fld_id} />
     </div>
   )
