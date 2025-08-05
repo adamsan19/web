@@ -6,6 +6,7 @@ import { Nunito } from "next/font/google"
 import { SITENAME } from "@/lib/constants"
 import { ThemeProvider } from "@/components/theme-provider"
 import { AdminProvider } from "@/contexts/admin-context"
+import Header from "@/components/header"
 
 const font = Nunito({ subsets: ["latin"] })
 
@@ -27,15 +28,18 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={font.className}>
         <AdminProvider>
-          <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-            {children}
+          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+            <div className="min-h-screen bg-slate-950">
+              <Header />
+              <main className="container mx-auto px-4 py-6">
+                {children}
+              </main>
+            </div>
           </ThemeProvider>
         </AdminProvider>
       </body>
     </html>
   )
 }
-
-
 
 import './globals.css'
